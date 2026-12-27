@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derai Student Foundation</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #071426;
+  color: white;
+  text-align: center;
+}
+
+header {
+  background: #102744;
+  padding: 16px;
+  position: sticky;
+  top: 0;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  display: inline-block;
+  margin: 10px;
+}
+
+.hero {
+  min-height: 65vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background:
+    linear-gradient(#07142644, #071426dd),
+    url("derai.jpg") center / cover;
+}
+
+h1 {
+  font-size: clamp(30px, 6vw, 65px);
+  text-shadow: 0 0 18px #168cff;
+}
+
+.tick {
+  display: inline-grid;
+  place-items: center;
+  background: #1877f2;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 25px;
+  animation: glow 1.5s infinite;
+}
+
+@keyframes glow {
+  50% {
+    transform: scale(1.15);
+    box-shadow: 0 0 25px #38bdf8;
+  }
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 15px;
+}
+
+.card {
+  background: #142741;
+  padding: 25px;
+  margin: 20px 0;
+  border-radius: 20px;
+  scroll-margin-top: 100px;
+}
+
+.logo {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+button {
+  background: #1877f2;
+  color: white;
+  border: 0;
+  padding: 14px 24px;
+  border-radius: 12px;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1262cc;
+}
+
+footer {
+  padding: 25px;
+  color: #b8c9de;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tick { animation: none; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <strong>DERAI STUDENT FOUNDATION</strong>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#mission">Mission</a>
+    <a href="#donate">Donate</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <img class="logo" src="logo.png" alt="Foundation logo">
+
+  <h1>
+    DERAI STUDENT FOUNDATION
+    <span class="tick">✓</span>
+  </h1>
+
+  <p>Education • Unity • Student Welfare</p>
+
+  <button onclick="location.hash='donate'">
+    Support Students
+  </button>
+</section>
+
+<main>
+
+<section class="card" id="mission">
+  <h2>Our Mission</h2>
+  <p>Support students, education and welfare in Derai.</p>
+</section>
+
+<section class="card">
+  <h2>Education</h2>
+  <p>Help students with books and study materials.</p>
+</section>
+
+<section class="card" id="donate">
+  <h2>Donate via JazzCash</h2>
+  <p>Support student welfare.</p>
+
+  <h3>Account Title</h3>
+  <p id="accountTitle">Not added yet</p>
+
+  <h3>JazzCash Number</h3>
+  <p id="accountNumber">Not added yet</p>
+
+  <button onclick="donate()">Donate Now</button>
+  <p id="message"></p>
+</section>
+
+<section class="card">
+  <h2>Donation Reports</h2>
+  <p>Reports will be published here.</p>
+</section>
+
+<section class="card">
+  <h2>Share Website</h2>
+  <button onclick="shareSite()">WhatsApp Share</button>
+  <p id="shareMessage"></p>
+</section>
+
+</main>
+
+<footer>
+  © Derai Student Foundation
+</footer>
+
+<script>
+// Sirf authorized donation account ki details likhein.
+const accountTitle = " 00300116219271";
+const jazzCashNumber = "034176995213";
+
+document.getElementById("accountTitle").textContent =
+  accountTitle || "Not added yet";
+
+document.getElementById("accountNumber").textContent =
+  jazzCashNumber || "Not added yet";
+
+function donate() {
+  const message = document.getElementById("message");
+
+  if (accountTitle && jazzCashNumber) {
+    message.textContent =
+      "JazzCash app mein account title aur number check karke payment karein.";
+  } else {
+    message.textContent =
+      "Donation account abhi add nahi hua.";
+  }
+}
+
+function shareSite() {
+  if (location.protocol === "file:") {
+    document.getElementById("shareMessage").textContent =
+      "Pehle website online publish karein.";
+    return;
+  }
+
+  const text = "Derai Student Foundation " + location.href;
+
+  window.open(
+    "https://wa.me/?text=" + encodeURIComponent(text),
+    "_blank",
+    "noopener"
+  );
+}
+</script>
+
+</body>
+</html>
