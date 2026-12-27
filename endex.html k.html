@@ -2,11 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
 <title>Derai Student Foundation</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -18,28 +22,44 @@ body {
 
 header {
   background: #102744;
-  padding: 16px;
+  padding: 18px;
   position: sticky;
   top: 0;
+  z-index: 10;
 }
 
 nav a {
   color: white;
   text-decoration: none;
   display: inline-block;
-  margin: 10px;
+  padding: 10px;
+}
+
+nav a:hover {
+  color: #38bdf8;
 }
 
 .hero {
   min-height: 65vh;
+  padding: 30px 15px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  padding: 25px;
+  justify-content: center;
   background:
-    linear-gradient(#07142644, #071426dd),
+    linear-gradient(
+      rgba(7,20,38,.25),
+      rgba(7,20,38,.85)
+    ),
     url("derai.jpg") center / cover;
+}
+
+.logo {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 3px solid #38bdf8;
 }
 
 h1 {
@@ -51,14 +71,20 @@ h1 {
   display: inline-grid;
   place-items: center;
   background: #1877f2;
-  border-radius: 50%;
+  color: white;
   width: 36px;
   height: 36px;
-  font-size: 25px;
+  border-radius: 50%;
+  font-size: 24px;
   animation: glow 1.5s infinite;
 }
 
 @keyframes glow {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 8px #168cff;
+  }
+
   50% {
     transform: scale(1.15);
     box-shadow: 0 0 25px #38bdf8;
@@ -68,29 +94,31 @@ h1 {
 main {
   max-width: 850px;
   margin: auto;
-  padding: 15px;
+  padding: 16px;
 }
 
 .card {
   background: #142741;
+  border-radius: 20px;
   padding: 25px;
   margin: 20px 0;
-  border-radius: 20px;
-  scroll-margin-top: 100px;
+  scroll-margin-top: 130px;
 }
 
-.logo {
-  width: 110px;
-  height: 110px;
-  object-fit: contain;
-  border-radius: 50%;
+.account {
+  background: #203b5a;
+  border: 1px solid #38bdf8;
+  border-radius: 14px;
+  margin: 16px 0;
+  padding: 18px;
+  overflow-wrap: anywhere;
 }
 
 button {
   background: #1877f2;
   color: white;
-  border: 0;
-  padding: 14px 24px;
+  border: none;
+  padding: 14px 25px;
   border-radius: 12px;
   font-size: 17px;
   cursor: pointer;
@@ -100,13 +128,19 @@ button:hover {
   background: #1262cc;
 }
 
+.whatsapp {
+  background: #16834b;
+}
+
 footer {
   padding: 25px;
   color: #b8c9de;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tick { animation: none; }
+  .tick {
+    animation: none;
+  }
 }
 </style>
 </head>
@@ -115,6 +149,7 @@ footer {
 
 <header>
   <strong>DERAI STUDENT FOUNDATION</strong>
+
   <nav>
     <a href="#home">Home</a>
     <a href="#mission">Mission</a>
@@ -123,7 +158,10 @@ footer {
 </header>
 
 <section class="hero" id="home">
-  <img class="logo" src="logo.png" alt="Foundation logo">
+
+  <img class="logo"
+       src="logo.png"
+       alt="Foundation logo">
 
   <h1>
     DERAI STUDENT FOUNDATION
@@ -133,45 +171,106 @@ footer {
   <p>Education • Unity • Student Welfare</p>
 
   <button onclick="location.hash='donate'">
-    Support Students
+    Donate Now
   </button>
+
 </section>
 
 <main>
 
 <section class="card" id="mission">
-  <h2>Our Mission</h2>
-  <p>Support students, education and welfare in Derai.</p>
-</section>
 
-<section class="card">
-  <h2>Education</h2>
-  <p>Help students with books and study materials.</p>
+  <h2>Our Mission</h2>
+
+  <p>
+    Derai Student Foundation supports
+    education, student welfare,
+    books and learning opportunities.
+  </p>
+
 </section>
 
 <section class="card" id="donate">
-  <h2>Donate via JazzCash</h2>
-  <p>Support student welfare.</p>
 
-  <h3>Account Title</h3>
-  <p id="accountTitle">Not added yet</p>
+  <h2>Support Our Students</h2>
 
-  <h3>JazzCash Number</h3>
-  <p id="accountNumber">Not added yet</p>
+  <p>
+    Your contribution can help students
+    with education and study materials.
+  </p>
 
-  <button onclick="donate()">Donate Now</button>
-  <p id="message"></p>
+  <div class="account">
+
+    <h3>Bank Account Details</h3>
+
+    <p>
+      <b>Bank Name</b><br>
+      <span id="bankName"></span>
+    </p>
+
+    <p>
+      <b>Account Title</b><br>
+      <span id="bankTitle"></span>
+    </p>
+
+    <p>
+      <b>IBAN</b><br>
+      <span id="bankIban"></span>
+    </p>
+
+  </div>
+
+  <div class="account">
+
+    <h3>JazzCash Donation</h3>
+
+    <p>
+      <b>Account Title</b><br>
+      <span id="jazzTitle"></span>
+    </p>
+
+    <p>
+      <b>Approved Number</b><br>
+      <span id="jazzNumber"></span>
+    </p>
+
+  </div>
+
+  <p>
+    Please verify the account title
+    before sending a donation.
+  </p>
+
+  <button onclick="showInfo()">
+    Donation Information
+  </button>
+
+  <p id="info"></p>
+
 </section>
 
 <section class="card">
+
   <h2>Donation Reports</h2>
-  <p>Reports will be published here.</p>
+
+  <p>
+    Verified donation and expense
+    reports will be published here.
+  </p>
+
 </section>
 
 <section class="card">
+
   <h2>Share Website</h2>
-  <button onclick="shareSite()">WhatsApp Share</button>
-  <p id="shareMessage"></p>
+
+  <button class="whatsapp"
+          onclick="shareWhatsApp()">
+    WhatsApp Share
+  </button>
+
+  <p id="shareInfo"></p>
+
 </section>
 
 </main>
@@ -181,43 +280,66 @@ footer {
 </footer>
 
 <script>
-// Sirf authorized donation account ki details likhein.
-const accountTitle = " 00300116219271";
-const jazzCashNumber = "034176995213";
 
-document.getElementById("accountTitle").textContent =
-  accountTitle || "Not added yet";
+// Yahan approved foundation details add karo.
 
-document.getElementById("accountNumber").textContent =
-  jazzCashNumber || "Not added yet";
+const bankName = "meezan bank";
+const bankTitle = "meezan bank";
+const bankIban = "00300116219271";
 
-function donate() {
-  const message = document.getElementById("message");
+const jazzTitle = "jazz cash";
+const jazzNumber = "03417695213";
 
-  if (accountTitle && jazzCashNumber) {
-    message.textContent =
-      "JazzCash app mein account title aur number check karke payment karein.";
+function displayDetail(id, value) {
+  document.getElementById(id).textContent =
+    value || "Not added yet";
+}
+
+displayDetail("bankName", bankName);
+displayDetail("bankTitle", bankTitle);
+displayDetail("bankIban", bankIban);
+displayDetail("jazzTitle", jazzTitle);
+displayDetail("jazzNumber", jazzNumber);
+
+function showInfo() {
+
+  const info = document.getElementById("info");
+
+  if ((bankTitle && bankIban) ||
+      (jazzTitle && jazzNumber)) {
+
+    info.textContent =
+      "Use the approved account details shown above.";
+
   } else {
-    message.textContent =
-      "Donation account abhi add nahi hua.";
+
+    info.textContent =
+      "Donation account details are not available yet.";
+
   }
 }
 
-function shareSite() {
+function shareWhatsApp() {
+
   if (location.protocol === "file:") {
-    document.getElementById("shareMessage").textContent =
-      "Pehle website online publish karein.";
+
+    document.getElementById("shareInfo").textContent =
+      "Website ko pehle GitHub par publish karo.";
+
     return;
   }
 
-  const text = "Derai Student Foundation " + location.href;
+  const message =
+    "Derai Student Foundation " + location.href;
 
   window.open(
-    "https://wa.me/?text=" + encodeURIComponent(text),
+    "https://wa.me/?text=" +
+    encodeURIComponent(message),
     "_blank",
     "noopener"
   );
 }
+
 </script>
 
 </body>
