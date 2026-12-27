@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
+<title>Derai Student Federation</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #071426;
+  color: white;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #102744;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.brand {
+  font-weight: bold;
+  font-size: 20px;
+}
+
+nav {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #38bdf8;
+}
+
+.hero {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px 18px;
+
+  background:
+    linear-gradient(
+      rgba(0, 15, 40, .25),
+      rgba(0, 15, 40, .85)
+    ),
+    url("derai.jpg") center / cover;
+}
+
+h1 {
+  font-size: clamp(32px, 6vw, 72px);
+  margin: 15px 0;
+  text-shadow: 0 0 20px #168cff;
+}
+
+.tick {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #1877f2;
+  color: white;
+  font-size: 26px;
+  vertical-align: middle;
+  animation: glow 1.5s infinite;
+}
+
+@keyframes glow {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 8px #1877f2;
+  }
+  50% {
+    transform: scale(1.15);
+    box-shadow: 0 0 25px #38bdf8;
+  }
+}
+
+.subtitle {
+  font-size: 20px;
+  color: #dbeafe;
+}
+
+button {
+  border: 0;
+  padding: 14px 24px;
+  border-radius: 12px;
+  background: #1877f2;
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1262cc;
+}
+
+main {
+  max-width: 950px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: #142741;
+  padding: 26px;
+  margin: 20px 0;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.progress {
+  height: 16px;
+  background: #263c59;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#bar {
+  width: 0%;
+  height: 100%;
+  background: #38bdf8;
+  transition: width .5s;
+}
+
+dialog {
+  width: min(92%, 430px);
+  border: 1px solid #385675;
+  border-radius: 20px;
+  background: #142741;
+  color: white;
+  padding: 24px;
+}
+
+dialog::backdrop {
+  background: rgba(0,0,0,.7);
+}
+
+footer {
+  text-align: center;
+  padding: 28px;
+  color: #b8c9de;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tick {
+    animation: none;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">DERAI FEDERATION</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#mission">Mission</a>
+    <a href="#donate">Donate</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+
+  <h1>
+    DERAI STUDENT FEDERATION
+    <span class="tick" title="Decorative badge">✓</span>
+  </h1>
+
+  <p class="subtitle">
+    Education • Unity • Student Welfare
+  </p>
+
+  <button onclick="goToDonate()">
+    Support Students
+  </button>
+
+</section>
+
+<main>
+
+<section class="card" id="mission">
+
+  <h2>Our Mission</h2>
+
+  <p>
+    Supporting students and promoting education
+    in Derai.
+  </p>
+
+</section>
+
+<div class="grid">
+
+  <section class="card">
+    <h2>📚 Education</h2>
+    <p>Support books and study materials.</p>
+  </section>
+
+  <section class="card">
+    <h2>🤝 Unity</h2>
+    <p>Bring students together.</p>
+  </section>
+
+  <section class="card">
+    <h2>🎓 Welfare</h2>
+    <p>Support students in need.</p>
+  </section>
+
+</div>
+
+<section class="card" id="donate">
+
+  <h2>Support Our Students</h2>
+
+  <p>
+    Help support student education in Derai.
+  </p>
+
+  <h3>Donation Progress</h3>
+
+  <p id="total"></p>
+
+  <div class="progress">
+    <div id="bar"></div>
+  </div>
+
+  <p id="percent"></p>
+
+  <button onclick="openDonation()">
+    💙 Donate Now
+  </button>
+
+  <p id="status"></p>
+
+</section>
+
+<section class="card">
+
+  <h2>Share Website</h2>
+
+  <p>
+    Share the federation website with friends.
+  </p>
+
+  <button onclick="shareWebsite()">
+    WhatsApp Share
+  </button>
+
+  <p id="shareStatus"></p>
+
+</section>
+
+</main>
+
+<dialog id="donationDialog">
+
+  <h2>Donation</h2>
+
+  <p id="paymentMessage"></p>
+
+  <button onclick="continuePayment()">
+    Continue
+  </button>
+
+  <button onclick="closeDonation()">
+    Close
+  </button>
+
+</dialog>
+
+<footer>
+  © Derai Student Federation
+</footer>
+
+<script>
+
+// Official payment link goes here.
+// Leave empty until an approved link is available.
+
+const paymentLink = "";
+
+// Replace these with actual verified figures.
+
+const donationGoal = 100000;
+const confirmedDonations = 0;
+
+const percentage = Math.min(
+  100,
+  Math.max(0,
+    confirmedDonations / donationGoal * 100
+  )
+);
+
+document.getElementById("total").textContent =
+  "Rs. " + confirmedDonations.toLocaleString() +
+  " / Rs. " + donationGoal.toLocaleString();
+
+document.getElementById("bar").style.width =
+  percentage + "%";
+
+document.getElementById("percent").textContent =
+  percentage.toFixed(1) + "% completed";
+
+function goToDonate() {
+  document.getElementById("donate")
+    .scrollIntoView({ behavior: "smooth" });
+}
+
+function openDonation() {
+
+  const message =
+    document.getElementById("paymentMessage");
+
+  if (paymentLink) {
+    message.textContent =
+      "Continue to the official payment page.";
+  } else {
+    message.textContent =
+      "Online donations are not enabled yet.";
+  }
+
+  document.getElementById("donationDialog")
+    .showModal();
+}
+
+function closeDonation() {
+  document.getElementById("donationDialog")
+    .close();
+}
+
+function continuePayment() {
+
+  if (paymentLink) {
+    window.location.href = paymentLink;
+  } else {
+    closeDonation();
+
+    document.getElementById("status").textContent =
+      "Official payment link required.";
+  }
+}
+
+function shareWebsite() {
+
+  if (location.protocol === "file:") {
+    document.getElementById("shareStatus")
+      .textContent =
+      "Publish the website first to share its link.";
+    return;
+  }
+
+  const message =
+    "Derai Student Federation " + location.href;
+
+  window.open(
+    "https://wa.me/?text=" +
+    encodeURIComponent(message),
+    "_blank",
+    "noopener"
+  );
+}
+
+</script>
+
+</body>
+</html>
